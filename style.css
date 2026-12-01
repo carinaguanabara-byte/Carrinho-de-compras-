@@ -1,0 +1,768 @@
+/* =========================
+   VARIÁVEIS
+   ========================= */
+:root {
+  --bg: #dfe4ea;        /* Fundo da página (cinza-azulado) */
+  --sheet: #ffffff;     /* Folha branca onde ficam as seções */
+  --ink: #2a2a2a;       /* Texto principal */
+  --muted: #6f757d;     /* Texto secundário */
+  --line: #e8eaed;      /* Linhas finas */
+  --panel: #eceff3;     /* Painéis cinza (entrega, formulários) */
+  --tile: #eef1f4;      /* Fundo das miniaturas de produto */
+  --accent: #e02c3a;    /* Vermelho de destaque */
+  --accent-dark: #c41f2d;
+
+  --radius: 8px;
+  --font: "Jost", Futura, "Century Gothic", "Trebuchet MS", Arial, sans-serif;
+}
+
+
+/* =========================
+   RESET E BASE
+   ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* Compensa o header fixo ao usar as âncoras */
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================
+   FOLHA (SEÇÕES)
+   ========================= */
+.sheet {
+  position: relative;
+  max-width: 1040px;
+  margin: 24px auto;
+  padding: 48px 56px;
+  background: var(--sheet);
+  overflow: hidden;
+}
+
+/* Títulos grandes, como o "My Cart" da referência */
+.section-title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.sheet h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+
+/* =========================
+   BOTÕES
+   ========================= */
+/* Botão com contorno fino ("Continuar comprando") */
+.btn-outline {
+  display: inline-block;
+  padding: 8px 18px;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Botão vermelho cheio */
+.btn-primary {
+  padding: 11px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 14px 32px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nav-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  list-style: none;
+}
+
+.nav-menu a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-menu a:hover {
+  color: var(--ink);
+}
+
+
+/* =========================
+   MINI CARRINHO
+   ========================= */
+.mini-cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#cart-count {
+  min-width: 22px;
+  padding: 1px 6px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Dropdown: top 100% cola no ícone, sem vão que fecharia o menu */
+.mini-cart-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 260px;
+  padding: 14px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(40, 50, 70, 0.14);
+  font-size: 0.9rem;
+  cursor: default;
+}
+
+/* Abre ao passar o mouse OU ao clicar (classe .open adicionada pelo JS) */
+.mini-cart:hover .mini-cart-dropdown,
+.mini-cart.open .mini-cart-dropdown {
+  display: block;
+}
+
+.mini-cart-dropdown ul {
+  list-style: none;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.mini-cart-dropdown li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#mini-total {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   BANNER
+   ========================= */
+.banner p {
+  max-width: 48ch;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+
+/* =========================
+   PRODUTOS
+   ========================= */
+#product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px 24px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Imagem sobre fundo claro, como a miniatura da referência */
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--tile);
+  mix-blend-mode: multiply;
+  margin-bottom: 8px;
+}
+
+.product-card h3 {
+  font-weight: 600;
+}
+
+.product-card p {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.product-card button {
+  align-self: flex-start;
+  padding: 8px 18px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.product-card button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+
+/* =========================
+   CARRINHO
+   ========================= */
+/* Círculo claro ao fundo, no canto superior direito (como na referência) */
+.cart::before {
+  content: "";
+  position: absolute;
+  top: -300px;
+  right: -220px;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: #f6f8fb;
+  z-index: 0;
+}
+
+.cart > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cart-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.cart-top .section-title {
+  margin-bottom: 0;
+}
+
+/* Linhas da tabela: mesma grade no cabeçalho e nos itens */
+.cart-head,
+.cart-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 2.2fr) minmax(0, 1.3fr) 110px minmax(0, 1fr) 24px;
+  column-gap: 24px;
+  align-items: center;
+}
+
+.cart-head {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#cart-list {
+  list-style: none;
+}
+
+.cart-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item-thumb {
+  width: 64px;
+  height: 64px;
+  background: var(--tile);
+}
+
+.item-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.item-info strong {
+  font-weight: 600;
+}
+
+.item-ref,
+.item-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.item-meta b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.item-price,
+.item-total {
+  font-weight: 500;
+}
+
+/* Controle de quantidade: − 1 + */
+.item-qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty-btn {
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qty-btn:hover:not(:disabled) {
+  color: var(--accent);
+}
+
+.qty-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.item-remove {
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.item-remove:hover {
+  color: var(--accent);
+}
+
+/* Carrinho vazio: convida a agir */
+.cart-empty {
+  padding: 32px 0;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-empty a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+
+/* PAINEL: entrega + resumo */
+.cart-panel {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 32px 56px;
+  margin-top: 32px;
+  padding: 32px;
+  background: var(--panel);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(40, 50, 70, 0.12);
+}
+
+.shipping {
+  border: none;
+}
+
+.shipping legend {
+  margin-bottom: 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Opção de entrega com marcador circular */
+.radio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.radio input {
+  position: absolute;
+  opacity: 0;
+}
+
+.radio-mark {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #c3c8cf;
+  border-radius: 50%;
+  background: var(--sheet);
+  display: grid;
+  place-items: center;
+}
+
+.radio input:checked + .radio-mark {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.radio input:checked + .radio-mark::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.radio input:focus-visible + .radio-mark {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.radio-text {
+  font-weight: 500;
+}
+
+.radio-text small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.radio-price {
+  font-weight: 600;
+}
+
+/* Resumo de valores */
+.summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.summary dd {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.summary dl .summary-total {
+  margin-top: 4px;
+  border-top: 1px solid #d5d9df;
+}
+
+#finalizar-compra {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(224, 44, 58, 0.3);
+}
+
+#finalizar-compra:hover {
+  background: var(--accent-dark);
+}
+
+/* Mensagens de feedback (compra e formulário) */
+#mensagem-compra,
+#mensagem {
+  margin-top: 14px;
+  font-weight: 500;
+}
+
+.erro {
+  color: #b3261e;
+}
+
+.sucesso {
+  color: #1b7a3d;
+}
+
+
+/* =========================
+   SOBRE
+   ========================= */
+.about-text {
+  max-width: 60ch;
+  margin-bottom: 32px;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.promo-video,
+.location {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background: var(--panel);
+  border-radius: 16px;
+}
+
+.promo-video video,
+.location iframe {
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.promo-video video {
+  height: auto;
+}
+
+.location iframe {
+  height: 200px;
+}
+
+
+/* =========================
+   CONTATO
+   ========================= */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.contact form,
+.todo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--panel);
+  border-radius: 16px;
+}
+
+.contact input {
+  padding: 11px 14px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.contact input::placeholder {
+  color: var(--muted);
+}
+
+/* Lista de tarefas */
+#lista-tarefas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#lista-tarefas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--sheet);
+  border-radius: var(--radius);
+}
+
+/* Clicar no texto marca a tarefa como concluída */
+#lista-tarefas li span {
+  flex: 1;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+#lista-tarefas li.concluida span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+#lista-tarefas li button {
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#lista-tarefas li button:hover {
+  color: var(--accent);
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+footer {
+  padding: 32px 20px 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+
+/* =========================
+   RESPONSIVO
+   ========================= */
+@media (max-width: 720px) {
+
+  .header {
+    padding: 12px 16px;
+  }
+
+  .sheet {
+    margin: 12px;
+    padding: 28px 20px;
+  }
+
+  /* Cabeçalho da tabela some; cada item vira um bloco compacto */
+  .cart-head {
+    display: none;
+  }
+
+  .cart-item {
+    grid-template-columns: 64px 1fr auto;
+    grid-template-areas:
+      "thumb info remove"
+      "thumb qty  total";
+    row-gap: 10px;
+  }
+
+  .item-thumb { grid-area: thumb; }
+  .item-info  { grid-area: info; }
+  .item-qty   { grid-area: qty; }
+  .item-total { grid-area: total; text-align: right; }
+  .item-remove { grid-area: remove; }
+  .item-price { display: none; }
+
+  .cart-panel {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+}

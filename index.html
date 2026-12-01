@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonte geométrica (Jost), parecida com a Futura da referência.
+       Sem internet, o CSS usa Futura / Century Gothic como reserva. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <title>Minha Loja Online</title>
+</head>
+
+<body>
+
+  <!-- Cabeçalho: marca, menu e mini carrinho -->
+  <header class="header">
+    <h1 class="brand">Minha Loja Online</h1>
+
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#carrinho">Carrinho</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Mini carrinho (contador e lista atualizados via JavaScript) -->
+    <div class="mini-cart" aria-label="Mini carrinho">
+      <span aria-hidden="true">🛒</span>
+      <span id="cart-count">0</span>
+
+      <div class="mini-cart-dropdown" id="mini-cart-dropdown">
+        <ul id="mini-cart-list"></ul>
+        <p id="mini-total">Total: R$ 0,00</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+
+    <!-- Destaque -->
+    <section class="banner sheet" aria-label="Destaque principal">
+      <h2 class="section-title">Promoções Imperdíveis</h2>
+      <p>Os melhores produtos com os melhores preços!</p>
+      <a href="#produtos" class="btn-outline">Ver produtos</a>
+    </section>
+
+    <!-- Produtos (renderização dinâmica via JavaScript) -->
+    <section id="produtos" class="products sheet">
+      <h2 class="section-title">Produtos</h2>
+      <div id="product-list"></div>
+    </section>
+
+    <!-- Carrinho -->
+    <section id="carrinho" class="cart sheet">
+
+      <div class="cart-top">
+        <h2 class="section-title">Meu Carrinho</h2>
+        <a href="#produtos" class="btn-outline">← Continuar comprando</a>
+      </div>
+
+      <!-- Cabeçalho da tabela (decorativo: os itens já se descrevem sozinhos) -->
+      <div class="cart-head" aria-hidden="true">
+        <span></span>
+        <span>Produto</span>
+        <span>Preço</span>
+        <span>Qtd</span>
+        <span>Total</span>
+        <span></span>
+      </div>
+
+      <!-- Itens do carrinho (JavaScript) -->
+      <ul id="cart-list"></ul>
+
+      <!-- Painel: entrega + resumo -->
+      <div class="cart-panel">
+
+        <fieldset class="shipping">
+          <legend>Escolha a entrega:</legend>
+
+          <label class="radio">
+            <input type="radio" name="entrega" value="retirada" checked>
+            <span class="radio-mark"></span>
+            <span class="radio-text">Retirar na loja <small>(em 20 min)</small></span>
+            <span class="radio-price">Grátis</span>
+          </label>
+
+          <label class="radio">
+            <input type="radio" name="entrega" value="domicilio">
+            <span class="radio-mark"></span>
+            <span class="radio-text">Entrega em casa <small>(2 a 4 dias úteis)</small></span>
+            <span class="radio-price" id="preco-domicilio">R$ 0,00</span>
+          </label>
+        </fieldset>
+
+        <div class="summary">
+          <dl>
+            <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+            <div><dt>Frete</dt><dd id="frete">Grátis</dd></div>
+            <div class="summary-total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+          </dl>
+
+          <button type="button" id="finalizar-compra">
+            <span>Finalizar compra</span>
+            <span id="checkout-total">R$ 0,00</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mensagem de feedback (sucesso/erro) -->
+      <p id="mensagem-compra" aria-live="polite"></p>
+    </section>
+
+    <!-- Sobre a loja -->
+    <section id="sobre" class="about sheet">
+      <h2 class="section-title">Sobre a Loja</h2>
+      <p class="about-text">
+        Somos uma loja dedicada a oferecer produtos de qualidade com os melhores preços.
+      </p>
+
+      <div class="about-content">
+
+        <section class="promo-video">
+          <h3>Conheça nossa loja</h3>
+          <video controls>
+            <source src="img/video.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+        </section>
+
+        <section class="location">
+          <h3>Nossa Localização</h3>
+
+          <iframe
+            src="https://www.youtube.com/embed/a4cA0ET9DRY?si=WXRjD9ngmuBGpHN7"
+            title="Vídeo externo" allowfullscreen loading="lazy">
+          </iframe>
+
+          <!-- ATENÇÃO: "pb=..." é um placeholder. Troque pela URL real em
+               Google Maps > Compartilhar > Incorporar um mapa -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=..."
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa da loja">
+          </iframe>
+        </section>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contact sheet">
+      <h2 class="section-title">Contato</h2>
+
+      <div class="contact-grid">
+
+        <div class="contact-form-wrap">
+          <form id="formulario" novalidate>
+            <h3>Fale com a gente</h3>
+            <input type="text" id="nome" placeholder="Nome" aria-label="Nome" autocomplete="name">
+            <input type="email" id="email" placeholder="Email" aria-label="Email" autocomplete="email">
+            <button type="submit" class="btn-primary">Enviar</button>
+          </form>
+          <p id="mensagem" aria-live="polite"></p>
+        </div>
+
+        <section class="todo">
+          <h3>Lista de Tarefas</h3>
+          <input type="text" id="nova-tarefa" placeholder="Digite uma tarefa" aria-label="Nova tarefa">
+          <button type="button" id="adicionar" class="btn-primary">Adicionar</button>
+          <ul id="lista-tarefas"></ul>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Minha Loja Online</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
